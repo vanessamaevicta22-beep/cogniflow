@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CogniFlow: Posture Detection, Study-Break and Hydration Reminder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <a class="logo" href="#" id="logo-home" aria-label="CogniFlow home"><img src="logo.png" alt="CogniFlow" height="34"></a>
+  <button class="btn btn-ghost" id="btn-end" type="button">END</button>
+</header>
+
+<main>
+
+<!-- ============ 1. FRONT PAGE ============ -->
+<section class="screen center-screen" id="screen-front">
+  <div class="hero">
+    <h1>COGNIFLOW</h1>
+    <p class="tagline">Study smarter. Stay healthier.</p>
+    <p class="lede">Build healthier study habits with real-time posture monitoring and timely reminders to drink water and take breaks.</p>
+    <ul class="chips">
+      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6.500M12 9.500l-3.500 2.500M12 9.500l3.500 2.500M12 13.500l-3 7M12 13.500l3 7"/></svg>Posture alerts</li>
+      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3 4 6 7 6 10.500a6 6 0 0 1-12 0C6 10.500 9 7.500 12 3.500z"/></svg>Auto water log</li>
+      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Break reminders</li>
+    </ul>
+    <button class="btn btn-primary btn-xl" id="btn-get-started" type="button">Get Started</button>
+  </div>
+</section>
+
+<!-- ============ 2. INTRODUCTION ============ -->
+<section class="screen center-screen" id="screen-intro" hidden>
+  <div class="intro">
+    <div class="intro-left">
+      <h2 class="intro-hello">Welcome, <span data-name>there</span>!</h2>
+      <p class="intro-q">Ready to make your study session healthier?</p>
+      <p class="intro-body">CogniFlow will help you monitor your posture, remember to drink water, and take regular breaks while studying.</p>
+      <div class="row">
+        <button class="btn btn-primary" id="btn-start-studying" type="button">Start Studying</button>
+        <button class="btn btn-outline" id="btn-intro-back" type="button">Back</button>
+      </div>
+      <p class="fineprint">Your video stays on your device. Nothing is recorded or uploaded.</p>
+    </div>
+    <aside class="intro-right" aria-labelledby="before-begin">
+      <h3 id="before-begin">Before we begin:</h3>
+      <ol class="steps">
+        <li><span class="n">01</span>Sit comfortably with your upper body visible.</li>
+        <li><span class="n">02</span>Keep your webcam on and well lit.</li>
+        <li><span class="n">03</span>Keep a water bottle or glass within reach, because CogniFlow detects when you drink.</li>
+        <li><span class="n">04</span>Allow camera access when asked.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 3. CAMERA PERMISSION ============ -->
+<section class="screen center-screen" id="screen-permission" hidden>
+  <div class="card card-center">
+    <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="M15.500 10.500l5-3v9l-5-3"/></svg></div>
+    <h2>CogniFlow needs your camera</h2>
+    <p class="muted" id="perm-text">CogniFlow uses your camera only to detect your study posture and when you drink.</p>
+    <div class="row row-center">
+      <button class="btn btn-primary" id="btn-allow-camera" type="button">Allow Camera</button>
+      <button class="btn btn-outline" id="btn-not-now" type="button">Not now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3b. CAMERA DENIED ============ -->
+<section class="screen center-screen" id="screen-denied" hidden>
+  <div class="card card-center">
+    <div class="icon-badge icon-badge-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="M15.500 10.500l5-3v9l-5-3M3 3l18 18"/></svg></div>
+    <h2>Camera access is needed to use CogniFlow</h2>
+    <p class="muted" id="denied-text">Allow camera access to start posture monitoring and automatic water logging.</p>
+    <div class="row row-center">
+      <button class="btn btn-primary" id="btn-try-again" type="button">Try Again</button>
+      <button class="btn btn-outline" id="btn-denied-home" type="button">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. DASHBOARD ============ -->
+<section class="screen dash" id="screen-dashboard" hidden>
+  <div class="dash-col">
+    <h2 class="dash-greeting">Ready to focus, <span data-name>there</span>?</h2>
+
+    <div class="timer">
+      <div class="timer-label" id="timer-label">Study Duration</div>
+      <div class="timer-value" id="timer-value" aria-live="off">00:00:00</div>
+    </div>
+
+    <div class="water-toast" id="water-toast" role="status" hidden>Stay hydrated! Water logged ✓</div>
+
+    <div class="cam" id="cam">
+      <div class="alert-banner" id="alert-banner" role="alert" hidden>
+        <span id="alert-text">Posture alert</span>
+        <button class="btn btn-outline btn-sm" id="btn-dismiss-alert" type="button">Dismiss</button>
+      </div>
+      <span class="pill pill-live" id="pill-live"><i class="dot dot-green"></i>Live</span>
+      <canvas id="canvas" width="400" height="400" aria-label="Webcam view with pose estimation"></canvas>
+      <div class="standby" id="standby" hidden>
+        <strong>No one detected &ndash; CogniFlow is on standby.</strong>
+        <span>Sit in front of the camera to continue.</span>
+      </div>
+      <div class="cam-note" id="cam-note" hidden></div>
+      <span class="pill pill-detected" id="pill-detected"><i class="dot dot-green" id="detected-dot"></i><span id="detected-text">Detecting&hellip;</span></span>
+    </div>
+
+    <div class="section-label">POSTURE STATUS</div>
+    <div class="status status-good" id="posture-status" role="status" aria-live="polite"><i class="dot dot-green" id="status-dot"></i><span id="status-text">GOOD</span></div>
+
+    <div class="card water">
+      <div class="water-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l-1.200 15.500a2 2 0 0 1-2 1.800H9.200a2 2 0 0 1-2-1.800L6 4zM6.300 9h11.400"/></svg>Water Intake</div>
+      <div class="water-count"><span id="water-count">0</span> / <span id="water-goal">4</span><span class="drops" id="drops" aria-hidden="true"></span></div>
+      <p class="muted small">Logged automatically when you drink</p>
+      <button class="link" id="btn-log-water" type="button">Not detected? Log manually</button>
+    </div>
+
+    <div class="reminders-row">
+      <div class="reminders">
+        <div>Water reminder: <b>30:00</b></div>
+        <div>Break reminder: <b id="break-countdown">45:00</b></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-session-settings" type="button">Session settings</button>
+    </div>
+
+    <button class="btn btn-primary btn-block btn-caps" id="btn-pause" type="button">PAUSE SESSION</button>
+
+    <div class="debug" id="debug" hidden>
+      <div class="debug-title">Model output <span class="muted small">(press D to hide)</span></div>
+      <div id="debug-bars"></div>
+      <p class="muted small" id="debug-hint"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ MODALS ============ -->
+<div class="overlay" id="modal-name" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="name-title">
+    <h2 id="name-title">Welcome to CogniFlow</h2>
+    <p class="muted">Please enter your name to personalize your study session.</p>
+    <label for="input-name" class="field-label">Your Name</label>
+    <input id="input-name" type="text" maxlength="30" placeholder="Enter your name" autocomplete="given-name">
+    <p class="field-error" id="name-error" hidden>Please type your name to continue.</p>
+    <button class="btn btn-primary btn-block" id="btn-name-continue" type="button">Continue</button>
+    <p class="muted small center">No account required.</p>
+  </div>
+</div>
+
+<div class="overlay" id="modal-end" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="end-title" aria-describedby="end-body">
+    <h2 id="end-title">End your session?</h2>
+    <p class="muted" id="end-body">Your camera will be turned off and you will go back to the home page.</p>
+    <div class="stack">
+      <button class="btn btn-primary btn-block" id="btn-end-confirm" type="button">Yes, end session</button>
+      <button class="btn btn-outline btn-block" id="btn-end-cancel" type="button">Keep studying</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-pause" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <h2 id="pause-title">On a Break</h2>
+    <p class="muted">Your study session is paused. Rest your eyes and stretch. Continue whenever you're ready.</p>
+    <div class="stack">
+      <button class="btn btn-primary btn-block" id="btn-continue" type="button">Continue Session</button>
+      <button class="btn btn-outline btn-block" id="btn-pause-stretch" type="button">Try a stretch</button>
+    </div>
+  </div>
+</div>
+
+<!-- Break reminder: shown when the study timer reaches the break interval -->
+<div class="overlay" id="modal-break" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="break-title" aria-describedby="break-body">
+    <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <h2 id="break-title">Time for a break, <span data-name>there</span>!</h2>
+    <p class="muted" id="break-body">A short break keeps you focused.</p>
+    <div class="stack">
+      <button class="btn btn-primary btn-block" id="btn-break-stretch" type="button">Stretch with me</button>
+      <button class="btn btn-outline btn-block" id="btn-break-rest" type="button">Just rest</button>
+      <button class="btn btn-ghost btn-block" id="btn-break-snooze" type="button">Remind me later</button>
+    </div>
+  </div>
+</div>
+
+<!-- Break: plain rest with a countdown -->
+<div class="overlay" id="modal-rest" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rest-title">
+    <h2 id="rest-title">Enjoy your break</h2>
+    <div class="break-count" id="rest-count">05:00</div>
+    <p class="muted" id="rest-text"></p>
+    <div class="stack">
+      <button class="btn btn-primary btn-block" id="btn-rest-back" type="button">Back to studying</button>
+      <button class="btn btn-outline btn-block" id="btn-rest-stretch" type="button">Try a stretch instead</button>
+    </div>
+  </div>
+</div>
+
+<!-- Break: guided stretching, one exercise at a time -->
+<div class="overlay" id="modal-stretch" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="stretch-title">
+    <div id="stretch-body">
+      <div class="stretch-meta"><span id="stretch-step">Stretch 1</span><span id="stretch-each"></span></div>
+      <h2 id="stretch-title" aria-live="polite">Stretch</h2>
+      <img class="stretch-img" id="stretch-img" alt="" hidden>
+      <p class="stretch-how" id="stretch-how"></p>
+      <p class="stretch-cue" id="stretch-cue" aria-live="polite"></p>
+      <div class="stretch-sec" id="stretch-sec" aria-hidden="true">30</div>
+      <div class="progress" role="progressbar" aria-label="Stretching progress"><div id="stretch-progress"></div></div>
+      <div class="row row-center">
+        <button class="btn btn-outline" id="btn-stretch-prev" type="button">Back</button>
+        <button class="btn btn-outline" id="btn-stretch-pause" type="button">Pause</button>
+        <button class="btn btn-primary" id="btn-stretch-next" type="button">Next</button>
+      </div>
+      <p class="center stretch-stop"><button class="link" id="btn-stretch-stop" type="button">Stop stretching</button></p>
+      <p class="stretch-safety">Move gently and stop if anything hurts. Keep breathing slowly.</p>
+    </div>
+    <div id="stretch-done" hidden>
+      <h2>Nice work!</h2>
+      <p class="muted">You finished all the stretches. Grab some water if you can, then head back to your studies.</p>
+      <button class="btn btn-primary btn-block" id="btn-stretch-back" type="button">Back to studying</button>
+    </div>
+  </div>
+</div>
+
+<!-- Session settings: study interval, break length, water goal -->
+<div class="overlay" id="modal-settings" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <h2 id="settings-title">Session settings</h2>
+    <p class="muted">Choose how long you study before a break, how long your break lasts, and your water goal. Your session is paused while you edit.</p>
+    <label class="field-label" for="set-study">Study time before a break (minutes)</label>
+    <input id="set-study" type="number" min="1" max="180" step="1" inputmode="numeric">
+    <label class="field-label" for="set-break">Break length (minutes)</label>
+    <input id="set-break" type="number" min="1" max="60" step="1" inputmode="numeric">
+    <label class="field-label" for="set-water">Water goal (glasses)</label>
+    <input id="set-water" type="number" min="1" max="12" step="1" inputmode="numeric">
+    <p class="field-error" id="settings-error" hidden></p>
+    <div class="stack">
+      <button class="btn btn-primary btn-block" id="btn-settings-save" type="button">Save</button>
+      <button class="btn btn-outline btn-block" id="btn-settings-reset" type="button">Reset to defaults</button>
+      <button class="btn btn-ghost btn-block" id="btn-settings-cancel" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- Teachable Machine (Pose) needs these two scripts, in this order -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
